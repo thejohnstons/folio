@@ -2762,7 +2762,7 @@ function hideStagePanel(kind) { const p = $('#stage-panel'); if (!kind || p.data
 function showStagePanelForError(err, retry, kind) {
   const code = String(err && err.code || '');
   let title = 'Couldn’t load your boards', msg = err && err.message ? err.message : 'Something went wrong.', rules = false;
-  if (code.includes('permission-denied')) { title = 'Firestore blocked access'; msg = 'Your Firestore security rules don’t allow this account to read its boards. Publish the rules below in Firebase console → Firestore Database → Rules, then retry.'; rules = true; }
+  if (code.includes('permission-denied')) { title = 'This account can’t open the family boards'; msg = `You’re signed in as ${state.user && state.user.email ? state.user.email : 'an unknown account'}. Folio only opens for your two family Google accounts, so sign out and sign back in with the account you use for the dashboard and Move well.`; rules = false; }
   else if (code.includes('failed-precondition') || /does not exist|not been used|disabled/i.test(msg)) { title = 'Cloud Firestore isn’t set up'; msg = 'Create a Cloud Firestore database for this project in the Firebase console (Build → Firestore Database → Create database), publish the rules below, then retry.'; rules = true; }
   else if (code.includes('unavailable')) { title = 'Can’t reach Firestore'; msg = 'You appear to be offline and nothing is cached on this device yet. Reconnect, then retry.'; }
   else if (code === 'board-missing') { title = 'Board not found'; msg = 'This board no longer exists.'; }
